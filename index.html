@@ -287,13 +287,15 @@ $("exportExcel").addEventListener("click", async () => {
     const title = ws.getCell("A1");
     title.value = "Berglund S.A.";
     title.font = { name: "Calibri", size: 16, bold: true, color: black };
+    title.alignment = { horizontal: "center", vertical: "middle" };
     ws.getRow(1).height = 26;
 
     // Subtitle / date range
     ws.mergeCells("A2:C2");
     const sub = ws.getCell("A2");
-    sub.value = `Insumos balanceados  ·  ${formatDate(range.from.date)} – ${formatDate(range.to.date)}`;
+    sub.value = `Insumos balanceados del ${formatDate(range.from.date)} al ${formatDate(range.to.date)}`;
     sub.font = { name: "Calibri", size: 10, color: gray };
+    sub.alignment = { horizontal: "center", vertical: "middle" };
     ws.getRow(2).height = 18;
 
     ws.getRow(3).height = 8;
